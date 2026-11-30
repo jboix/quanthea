@@ -5356,7 +5356,10 @@ The Release workflow (`.github/workflows/release.yml`) runs on demand, from `mai
 a time (a second dispatch waits for the first):
 
 1. semantic-release reads the Conventional Commits on `main`. `fix` is a patch, `feat` a minor
-   version, a `BREAKING CHANGE:` footer a major version. Other types release nothing.
+   version, a `BREAKING CHANGE:` footer a major version. `chore(deps)` and `build(deps)` are a
+   patch too, so an update of a dependency the image ships reaches a release. `chore(deps-dev)`
+   and every other type release nothing. The release notes list `feat`, `fix`, `perf` and reverts
+   only, so a dependency update does not appear in them.
    semantic-release uses its default preset, which does not read a `!` after the type.
 2. semantic-release writes the version into the root `package.json`, commits it as
    `chore(release): X.Y.Z [skip ci]`, tags `vX.Y.Z` and creates the GitHub Release with the notes.
@@ -5372,7 +5375,8 @@ a time (a second dispatch waits for the first):
 4. Before the app's job, the packages job runs semantic-release for the plugin kit alone, from
    `packages/plugin-kit/.releaserc.json` with `semantic-release-monorepo`. It reads only the
    commits that changed `packages/plugin-kit` since the last `plugin-kit-vX.Y.Z` tag, with the
-   same rules: `fix` a patch, `feat` a minor version. The job builds `dist/` before it mints the
+   rules of the default preset: `fix` a patch, `feat` a minor version. A dependency update
+   releases the app only, never the kit or the generator. The job builds `dist/` before it mints the
    bot token (`scripts/dist.ts`), and the prepare step writes the cut version into
    `dist/package.json` (`scripts/stamp.ts`, which refuses a major version other than `kitVersion`).
    Then `@semantic-release/npm` publishes `dist` through trusted publishing (OIDC), which signs

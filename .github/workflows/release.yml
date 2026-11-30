@@ -78,7 +78,7 @@ jobs:
       - name: Setup Node.js (semantic-release runs on Node)
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: 26
 
       # The version is pinned: zizmor's ad-hoc package audit has nothing left to check.
       - name: Update npm (trusted publishing needs npm 11.5.1 or later)
@@ -154,7 +154,7 @@ jobs:
       - name: Setup Node.js (semantic-release runs on Node)
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Install dependencies
         env:

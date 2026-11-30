@@ -115,11 +115,13 @@ publishes the Docker image to GHCR. The type you choose is the version bump you 
 
 - `fix:` patch, `feat:` minor, a `BREAKING CHANGE:` footer major. A `!` after the type is not
   read: write the footer.
-- `docs:`, `chore:`, `test:`, `refactor:`, `ci:`, `build:` produce no release.
+- `chore(deps):` and `build(deps):` patch, for the app only: an update of a dependency the image
+  ships is released. `chore(deps-dev):` produces no release.
+- `docs:`, `chore:`, `test:`, `refactor:`, `ci:`, `build:` produce no release otherwise.
 
 The plugin kit (`@quanthea/plugin-kit`) has its own version. The Release workflow runs
-semantic-release for it on the commits that changed `packages/plugin-kit`, with the same rules,
-and publishes it to npm. Scope those commits `plugin-kit`. The kit's major version equals
+semantic-release for it on the commits that changed `packages/plugin-kit`, with the same rules
+except the one for dependency updates, and publishes it to npm. Scope those commits `plugin-kit`. The kit's major version equals
 `kitVersion`, so while the kit is in 0.x:
 
 - A `BREAKING CHANGE` footer makes a minor version of the kit, as a `feat` does. The footer of
