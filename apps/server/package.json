@@ -16,10 +16,10 @@
     "@quanthea/plugin-kit": "workspace:*",
     "@quanthea/shared": "workspace:*",
     "ai": "^7.0.179",
-    "hono": "^4.13.18",
-    "mongodb": "^7.9.0",
+    "hono": "^4.13.21",
+    "mongodb": "^7.9.1",
     "mysql2": "^3.24.6",
-    "openid-client": "^6.9.0",
+    "openid-client": "^6.9.1",
     "postgres": "^3.4.7",
     "ulid": "^3.0.2",
     "zod": "^4.6.6"
