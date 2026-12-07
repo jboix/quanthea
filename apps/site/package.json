@@ -18,7 +18,7 @@
     "@quanthea/shared": "workspace:*",
     "@quanthea/tokens": "workspace:*",
     "astro": "^7.4.13",
-    "simple-icons": "^16.38.1"
+    "simple-icons": "^16.39.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
