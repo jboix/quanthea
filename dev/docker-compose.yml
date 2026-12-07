@@ -44,7 +44,7 @@ name: quanthea-dev
 
 services:
   postgres:
-    image: postgres:18.7-alpine
+    image: postgres:19.0-alpine
     environment:
       POSTGRES_DB: orders
       POSTGRES_USER: quanthea_admin
@@ -175,7 +175,7 @@ services:
 
   clickhouse:
     profiles: [clickhouse]
-    image: clickhouse/clickhouse-server:26.10.10.3-alpine
+    image: clickhouse/clickhouse-server:26.11.5.8-alpine
     environment:
       CLICKHOUSE_DB: orders
       CLICKHOUSE_USER: quanthea_admin
@@ -213,7 +213,7 @@ services:
 
   elasticsearch:
     profiles: [search]
-    image: elasticsearch:9.5.3
+    image: elasticsearch:9.5.5
     environment:
       discovery.type: single-node
       xpack.security.enabled: 'false'
@@ -234,7 +234,7 @@ services:
 
   opensearch:
     profiles: [search]
-    image: opensearchproject/opensearch:3.10.0
+    image: opensearchproject/opensearch:3.10.1
     environment:
       discovery.type: single-node
       DISABLE_SECURITY_PLUGIN: 'true'
@@ -386,7 +386,7 @@ services:
 
   loki:
     profiles: [loki]
-    image: grafana/loki:3.7.10
+    image: grafana/loki:3.7.11
     command: ['-config.file=/etc/loki/config.yaml']
     ports:
       - '127.0.0.1:3101:3100'
