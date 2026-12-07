@@ -9,13 +9,13 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.107",
-    "@ai-sdk/mistral": "^4.0.89",
-    "@ai-sdk/openai": "^4.0.122",
-    "@ai-sdk/openai-compatible": "^3.0.94",
+    "@ai-sdk/anthropic": "^4.0.112",
+    "@ai-sdk/mistral": "^4.0.92",
+    "@ai-sdk/openai": "^4.0.126",
+    "@ai-sdk/openai-compatible": "^3.0.97",
     "@quanthea/plugin-kit": "workspace:*",
     "@quanthea/shared": "workspace:*",
-    "ai": "^7.0.179",
+    "ai": "^7.0.185",
     "hono": "^4.13.23",
     "mongodb": "^7.9.1",
     "mysql2": "^3.25.0",
