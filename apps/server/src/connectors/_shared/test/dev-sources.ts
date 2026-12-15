@@ -82,14 +82,16 @@ export const devTimescaleOwner = {
 };
 
 /**
- * A dev MySQL or MariaDB as the read-only user, in the MySQL connector's configuration shape.
+ * A dev MySQL or MariaDB as the read-only user, in the MySQL connector's configuration shape. It
+ * connects over TLS without checking the certificate, which each server generates at its first
+ * start, so MySQL checks the password without sending its public key.
  *
  * @param port - Its port.
  * @returns The configuration and the secret.
  */
 function devMysqlOn(port: number) {
   return {
-    config: { host: '127.0.0.1', port, database: 'orders', username: 'dash_ro', tls: 'disable' },
+    config: { host: '127.0.0.1', port, database: 'orders', username: 'dash_ro', tls: 'require' },
     secret: { password: 'dash-ro-dev' },
   };
 }

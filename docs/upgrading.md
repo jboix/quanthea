@@ -5,6 +5,25 @@ Pull the new image and restart. The database upgrades itself on the first start.
 Most installations need to do nothing else. Each version below lists the setups that need an
 action. If none applies to you, you are done.
 
+## From 1.3 to 1.4
+
+| Your setup                                        | Step |
+| ------------------------------------------------- | ---- |
+| MySQL 8 or later connectors with TLS on `disable` | 1    |
+
+### 1. MySQL without TLS: turn TLS on
+
+MySQL 8 and later sign users in with `caching_sha2_password` by default. Without TLS, the driver
+must encrypt the password with the server's RSA public key. It no longer asks the server for that
+key, since the key comes unchecked and a host on the network path could swap it and read the
+password. Such a connection test now fails with "Turn TLS on, or allow public key retrieval".
+
+- Set the connector's TLS to `require` or `verify-full`. MySQL serves TLS from its first start.
+- Or, on a network you trust, set **Allow public key retrieval** (`publicKeyRetrieval: true` in
+  `quanthea.yaml`).
+
+MariaDB, and MySQL users on `mysql_native_password`, are not affected.
+
 ## From 0.4 to 1.0
 
 | Your setup                                                      | Step |

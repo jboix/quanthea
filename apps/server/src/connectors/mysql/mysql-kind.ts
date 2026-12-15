@@ -56,6 +56,11 @@ const configSchema = z.object({
     title: 'TLS',
     description: 'verify-full checks the certificate; require encrypts without checking it.',
   }),
+  publicKeyRetrieval: z.boolean().default(false).meta({
+    title: 'Allow public key retrieval',
+    description:
+      'Without TLS, MySQL 8 and later may send its RSA key to encrypt the password. Anyone on the network path can swap that key and read the password. Prefer TLS.',
+  }),
 });
 
 /** The credentials of a MySQL or MariaDB connector. */

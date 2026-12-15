@@ -21,6 +21,12 @@ export interface PoolOptions {
   readonly password: string;
   /** Whether and how TLS is used. */
   readonly tls: 'verify-full' | 'require' | 'disable';
+  /**
+   * Whether the driver may ask the server for its RSA public key to encrypt the password, which
+   * MySQL's `caching_sha2_password` needs without TLS. The key comes unauthenticated, so a host
+   * on the path could swap it and read the password.
+   */
+  readonly publicKeyRetrieval: boolean;
 }
 
 /** The rows of a statement, read up to a limit. */
@@ -44,7 +50,8 @@ const readOnlySessions = new WeakSet<PoolConnection>();
 
 /**
  * Opens a pool. It connects on the first statement. Local files and multiple statements are off,
- * and code generation is off, so the driver runs no generated code.
+ * and code generation is off, so the driver runs no generated code. The server's public key is
+ * fetched only when the options allow it.
  *
  * @param options - Where and how to connect.
  * @returns The pool.
@@ -59,6 +66,7 @@ export function openPool(options: PoolOptions): Pool {
     user: options.username,
     password: options.password,
     ...(ssl ? { ssl } : {}),
+    allowPublicKeyRetrieval: options.publicKeyRetrieval,
     connectionLimit: 5,
     maxIdle: 2,
     idleTimeout: 30_000,
