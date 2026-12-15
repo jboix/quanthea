@@ -63,3 +63,19 @@
 .keys dd {
   margin: 0;
 }
+
+/* On a phone the table keeps readable columns and scrolls sideways; the paths break anywhere. */
+@media (max-width: 720px) {
+  .table {
+    min-width: 640px;
+  }
+
+  .files {
+    overflow-wrap: anywhere;
+  }
+
+  .keys div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
