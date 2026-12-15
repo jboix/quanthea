@@ -13,8 +13,11 @@ interface DriverError {
   readonly message?: string;
 }
 
+/** A connector error code and its safe message. */
+type Described = [ConnectorError['code'], string];
+
 /** Safe messages for server errors whose message may quote values. */
-const messagesByNumber: Readonly<Record<number, [ConnectorError['code'], string]>> = {
+const messagesByNumber: Readonly<Record<number, Described>> = {
   1064: ['syntax', 'The query has a syntax error.'],
   1044: ['permission', "The connector's user may not use this database."],
   1142: ['permission', "The connector's user may not read this."],
@@ -34,14 +37,27 @@ const messagesByNumber: Readonly<Record<number, [ConnectorError['code'], string]
   1305: ['not_found', 'A function or procedure the query calls does not exist.'],
 };
 
-/** Node and driver errors that mean the server cannot be reached. */
-const networkCodes = new Set([
-  'ECONNREFUSED',
-  'ENOTFOUND',
-  'ETIMEDOUT',
-  'ECONNRESET',
-  'EHOSTUNREACH',
-  'PROTOCOL_CONNECTION_LOST',
+/** Why the server cannot be reached. */
+const unreachable: Described = ['unreachable', 'The database cannot be reached.'];
+
+/**
+ * Node and driver errors, by code: those that mean the server cannot be reached, and those about
+ * how the connection signs in, with what to change.
+ */
+const messagesByDriverCode: ReadonlyMap<string, Described> = new Map<string, Described>([
+  ['ECONNREFUSED', unreachable],
+  ['ENOTFOUND', unreachable],
+  ['ETIMEDOUT', unreachable],
+  ['ECONNRESET', unreachable],
+  ['EHOSTUNREACH', unreachable],
+  ['PROTOCOL_CONNECTION_LOST', unreachable],
+  [
+    'PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED',
+    [
+      'authentication',
+      'The server needs its RSA public key to check the password without TLS. Turn TLS on, or allow public key retrieval in the connection settings.',
+    ],
+  ],
 ]);
 
 /**
@@ -61,7 +77,7 @@ function quotedIdentifier(message: string): string {
  * @param message - The server's message.
  * @returns The connector error code and a message that quotes no data.
  */
-function describeNumber(errno: number, message: string): [ConnectorError['code'], string] {
+function describeNumber(errno: number, message: string): Described {
   const known = messagesByNumber[errno];
   if (known) return known;
   if (errno === 1146) return ['not_found', `Table "${quotedIdentifier(message)}" does not exist.`];
@@ -80,11 +96,8 @@ export function toConnectorError(error: unknown): ConnectorError {
   if (error instanceof ConnectorError) return error;
   const driverError = (typeof error === 'object' && error !== null ? error : {}) as DriverError;
   const message = driverError.message ?? String(error);
-  if (networkCodes.has(driverError.code ?? '')) {
-    return new ConnectorError('unreachable', 'The database cannot be reached.', message, {
-      cause: error,
-    });
-  }
+  const byCode = messagesByDriverCode.get(driverError.code ?? '');
+  if (byCode) return new ConnectorError(byCode[0], byCode[1], message, { cause: error });
   if (typeof driverError.errno !== 'number' || driverError.errno < 1000) {
     return new ConnectorError('internal', 'The database driver failed.', message, { cause: error });
   }

@@ -242,3 +242,45 @@ for (const server of devMysqlServers) {
     });
   });
 }
+
+describe.skipIf(!live)('mysql and mariadb connectors without TLS', () => {
+  const [mysqlServer, mariadbServer] = devMysqlServers;
+
+  /**
+   * The dev read-only user without TLS.
+   *
+   * @param server - The dev server.
+   * @param overrides - Settings and a password to replace.
+   * @returns The configuration and the secret.
+   */
+  function withoutTls(
+    server: (typeof devMysqlServers)[number] | undefined,
+    overrides: { publicKeyRetrieval?: boolean; password?: string } = {},
+  ) {
+    const { password, ...settings } = overrides;
+    return {
+      config: { ...server?.reader.config, tls: 'disable', ...settings },
+      secret: { password: password ?? server?.reader.secret.password },
+    };
+  }
+
+  test('MySQL refuses to send the password for its key unless the admin allows it', async () => {
+    // A wrong password misses the server's cache, so it always asks for the full exchange.
+    const refused = open(mysqlConnector, withoutTls(mysqlServer, { password: 'not-it' }));
+    const health = await refused.test(AbortSignal.timeout(10_000));
+    await refused.close();
+    expect(health.ok).toBe(false);
+    expect(health.message).toContain('Turn TLS on, or allow public key retrieval');
+    const allowed = open(mysqlConnector, withoutTls(mysqlServer, { publicKeyRetrieval: true }));
+    const allowedHealth = await allowed.test(AbortSignal.timeout(10_000));
+    await allowed.close();
+    expect(allowedHealth).toMatchObject({ ok: true, readOnly: true });
+  });
+
+  test('MariaDB connects without TLS and without the public key', async () => {
+    const plain = open(mariadbConnector, withoutTls(mariadbServer));
+    const health = await plain.test(AbortSignal.timeout(10_000));
+    await plain.close();
+    expect(health).toMatchObject({ ok: true, readOnly: true });
+  });
+});

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { Pool } from 'mysql2';
-import { withSession } from './session.ts';
+import { openPool, withSession } from './session.ts';
 
 /** The callback a fake connection answers a statement with. */
 type Answer = (error: Error | null, rows: unknown[]) => void;
@@ -48,5 +48,24 @@ describe('withSession', () => {
     expect(statements.filter((sql) => sql.startsWith('SET SESSION sql_mode'))).toEqual([
       "SET SESSION sql_mode = ''",
     ]);
+  });
+});
+
+describe('openPool', () => {
+  test('lets the driver fetch the server public key only when the options say so', async () => {
+    const settings = {
+      host: 'orders-replica',
+      port: 3306,
+      database: 'orders',
+      username: 'dash_ro',
+    };
+    for (const publicKeyRetrieval of [false, true]) {
+      const pool = openPool({ ...settings, password: 'x', tls: 'disable', publicKeyRetrieval });
+      const { config } = pool as unknown as {
+        config: { connectionConfig: { allowPublicKeyRetrieval: boolean } };
+      };
+      expect(config.connectionConfig.allowPublicKeyRetrieval).toBe(publicKeyRetrieval);
+      await new Promise<void>((resolve) => pool.end(() => resolve()));
+    }
   });
 });

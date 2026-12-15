@@ -37,6 +37,17 @@ tile says "and TimescaleDB", and searching for "timescale" finds it.
   a long range it reads a continuous aggregate rather than its hypertable, since it is already
   bucketed.
 
+### MySQL and MariaDB
+
+Keep TLS on: `verify-full` checks the server's certificate, `require` encrypts without checking it.
+MySQL 8 and later serve TLS from their first start, with a certificate they make themselves.
+
+Without TLS, a MySQL 8 or later user on `caching_sha2_password`, the default, needs the server's
+RSA public key to send its password. quanthea does not ask the server for it: the key comes
+unchecked, so a host on the network path could swap it and read the password. The connection test
+then fails with "Turn TLS on, or allow public key retrieval". **Allow public key retrieval** lets
+quanthea ask for the key. Turn it on only on a network you trust. MariaDB does not need it.
+
 ## Access levels
 
 The access level decides what the model sees of the source while it builds, answers and explains.

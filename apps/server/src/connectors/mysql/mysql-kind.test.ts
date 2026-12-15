@@ -30,6 +30,18 @@ describe('mysql and mariadb connector targets', () => {
   });
 });
 
+describe('mysql and mariadb connection settings', () => {
+  test('never fetch the server public key unless the admin allows it', () => {
+    const settings = { host: 'orders-replica', database: 'orders', username: 'dash_ro' };
+    for (const kind of [mysqlConnector, mariadbConnector]) {
+      expect(kind.configSchema.parse(settings)).toMatchObject({
+        tls: 'verify-full',
+        publicKeyRetrieval: false,
+      });
+    }
+  });
+});
+
 describe('mysql column types', () => {
   test('maps result column codes to number, time and string', () => {
     expect([0, 1, 2, 3, 4, 5, 8, 9, 13, 246].map(fieldTypeOf)).toEqual(Array(10).fill('number'));
@@ -90,7 +102,19 @@ describe('mysql errors', () => {
       code: 'unreachable',
     });
     expect(toConnectorError(new Error('boom'))).toMatchObject({ code: 'internal' });
+    expect(toConnectorError({ code: 'PROTOCOL_CONNECTION_LOST' })).toMatchObject({
+      code: 'unreachable',
+    });
     const known = new ConnectorError('timeout', 'Too slow.');
     expect(toConnectorError(known)).toBe(known);
+  });
+
+  test('say how to fix a server that needs its public key over a connection without TLS', () => {
+    const error = toConnectorError({
+      code: 'PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED',
+      message: 'Server requested authentication using caching_sha2_password',
+    });
+    expect(error).toMatchObject({ code: 'authentication' });
+    expect(error.safeMessage).toContain('Turn TLS on, or allow public key retrieval');
   });
 });
