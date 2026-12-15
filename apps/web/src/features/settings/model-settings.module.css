@@ -118,6 +118,22 @@
   }
 }
 
+/* On a phone a provider's name takes the row, its badges and buttons the line below. */
+@media (max-width: 720px) {
+  .providerRow {
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+  }
+
+  .providerPick {
+    flex-basis: 100%;
+  }
+
+  .providerRow > .connectChip {
+    margin-left: 8px;
+  }
+}
+
 .baseUrl {
   display: flex;
   flex-direction: column;

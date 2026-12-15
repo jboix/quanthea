@@ -162,3 +162,20 @@
 .actions:empty {
   display: none;
 }
+
+/* A phone's screen is too narrow to cut a screen's title short: it wraps instead, and takes the
+   line before its badges do. */
+@media (max-width: 720px) {
+  .header[data-size="page"] .name,
+  .header[data-size="screen"] .name {
+    flex-basis: 100%;
+  }
+
+  .header[data-size="page"] .title,
+  .header[data-size="screen"] .title {
+    overflow: visible;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
