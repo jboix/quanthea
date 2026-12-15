@@ -1,0 +1,180 @@
+/* The bar of a narrow screen: as dark as the rail it replaces, one row above the screen. */
+.bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  height: var(--bar-height);
+  padding: 0 6px;
+  background: var(--color-rail);
+  color: var(--color-rail-icon);
+}
+
+.barButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--color-rail-icon);
+  cursor: pointer;
+}
+
+.barButton[aria-expanded="true"] {
+  background: var(--color-rail-active);
+  color: #ffffff;
+}
+
+.home {
+  display: flex;
+  margin: 0 4px;
+  border-radius: 8px;
+}
+
+.section {
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-danger);
+  color: var(--color-ink-inverse);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Something new waits there: on the bar's button, at its corner; in the drawer, after the name. */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.barButton > .dot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+}
+
+.drawer {
+  inset: 0 auto 0 0;
+  width: min(280px, 85vw);
+  max-width: 85vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-rail);
+  color: var(--color-rail-icon);
+  box-shadow: 12px 0 32px rgb(23 24 28 / 20%);
+  animation: slide-in-left 0.18s ease-out;
+}
+
+.drawer::backdrop {
+  background: var(--color-backdrop);
+  animation: fade-in 0.18s ease-out;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 10px 10px 16px;
+  overflow-y: auto;
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  margin-bottom: 8px;
+  padding-left: 8px;
+}
+
+.close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--color-rail-icon);
+  cursor: pointer;
+}
+
+.spacer {
+  flex-grow: 1;
+  min-height: 16px;
+}
+
+.link {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 14px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--color-rail-icon);
+  text-decoration: none;
+}
+
+.link:hover,
+.close:hover {
+  color: #ffffff;
+}
+
+.link[aria-current="page"] {
+  background: var(--color-rail-active);
+  color: #ffffff;
+}
+
+.linkIcon {
+  display: flex;
+}
+
+.linkLabel {
+  flex-grow: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer::backdrop {
+    animation: none;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

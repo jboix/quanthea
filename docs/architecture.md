@@ -108,7 +108,7 @@ The two paths that matter:
 │   │   ├── vite.config.ts           dev proxy /api → :3000
 │   │   └── src/
 │   │       ├── main.tsx
-│   │       ├── app/                 router, session, route guards, layout with nav rail, error page
+│   │       ├── app/                 router, session, route guards, layout with nav rail or bar, error page
 │   │       ├── routes/              thin route modules; compose features
 │   │       ├── features/
 │   │       │   ├── thread/          chat stream, plan card, diff and repair cards, composer, @mentions
@@ -329,6 +329,11 @@ endpoint").
   not), named with the link (`Alerts, 2 firing`). It reads the list while the list is on screen,
   and otherwise the `/alerts/firing` resource route, which loads when the rail mounts and again
   after every action.
+- **A phone** (720 px wide or less) has no rail. A bar at the top holds a Navigation button, the
+  home link, the section's name and the account menu (`app/nav-bar.tsx`). The button opens the
+  same destinations, each named beside its icon, in a drawer from the left. It carries a dot
+  while an alert fires or a report's run waits unopened. The page margins narrow with the spacing
+  tokens. Connectors shows the list or one connector, with a link back to the list.
 - **Alerts** (`features/alerts/`). The list (`/alerts`) searches titles, conditions and the worst
   series in the browser, filters by state (All, Firing, Pending, OK, Muted, and Drafts for
   editors, each with its count, kept in `?show=`), and shows the sections Firing, Pending and OK
