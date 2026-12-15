@@ -65,6 +65,8 @@
   --radius-pill: 999px;
 
   --rail-width: 56px;
+  /* The bar that takes the rail's place on a narrow screen. */
+  --bar-height: 52px;
   --pane-header-height: 80px;
 
   /* Spacing: a page's margins, the gap between its blocks, a card's padding. */
@@ -83,6 +85,21 @@
   --space-panel-inline: 20px;
 
   color-scheme: light;
+}
+
+/* A phone's screen: the rail gives way to a bar, and the margins narrow so content keeps the width. */
+@media (max-width: 720px) {
+  :root {
+    --rail-width: 0px;
+    --pane-header-height: 64px;
+    --space-page-block: 20px;
+    --space-page-inline: 16px;
+    --space-section: 20px;
+    --space-card-inline: 16px;
+    --space-body-block: 14px;
+    --space-body-inline: 14px;
+    --space-panel-inline: 16px;
+  }
 }
 
 /* The dark scheme, chosen in the account menu. The brand tokens stay as they are. */
