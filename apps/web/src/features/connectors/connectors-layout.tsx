@@ -1,9 +1,9 @@
 import type { ConnectorKindInfo, ConnectorSummary } from '@quanthea/shared';
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet, useMatch } from 'react-router';
 import { buttonClassName } from '../../ui/button.tsx';
 import { EmptyState } from '../../ui/empty-state.tsx';
-import { ConnectorsIcon, SearchIcon } from '../../ui/icons.tsx';
+import { BackIcon, ConnectorsIcon, SearchIcon } from '../../ui/icons.tsx';
 import { StatusDot } from '../../ui/status-dot.tsx';
 import { TitleHeader } from '../../ui/title-header.tsx';
 import { accessLevelName } from './access-levels.ts';
@@ -115,47 +115,63 @@ function ConnectorFilter({
 }
 
 /**
- * The connectors screen: the list on the left, the selected connector or a form on the right. A
- * long list gets a filter by name and kind.
+ * The list of connectors, with Add, the filter of a long list, and a note on credentials.
  *
- * @returns The layout.
+ * @returns The sidebar.
  */
-export function ConnectorsLayout() {
+function ConnectorsSidebar() {
   const { connectors, kinds } = useConnectorsData();
   const [filter, setFilter] = useState('');
   const shown = matchingConnectors(connectors, kinds, filter);
   return (
-    <div className={styles.screen}>
-      <aside className={styles.sidebar}>
-        <TitleHeader
-          className={styles.sidebarHeader}
-          level={1}
-          align="start"
-          title="Connectors"
-          actions={
-            <Link to="/connectors/new" className={buttonClassName('primary')}>
-              Add
-            </Link>
-          }
-        />
-        {connectors.length >= filterFrom && <ConnectorFilter value={filter} onChange={setFilter} />}
-        <nav aria-label="Connectors">
-          <ul className={styles.list}>
-            {shown.map((connector) => (
-              <ConnectorListItem
-                key={connector.id}
-                connector={connector}
-                kind={kinds.find((kind) => kind.kind === connector.kind)}
-              />
-            ))}
-          </ul>
-        </nav>
-        <p className={styles.note}>
-          Credentials stay on this machine. The model only ever sees what each connector's access
-          level allows.
-        </p>
-      </aside>
+    <aside className={styles.sidebar}>
+      <TitleHeader
+        className={styles.sidebarHeader}
+        level={1}
+        align="start"
+        title="Connectors"
+        actions={
+          <Link to="/connectors/new" className={buttonClassName('primary')}>
+            Add
+          </Link>
+        }
+      />
+      {connectors.length >= filterFrom && <ConnectorFilter value={filter} onChange={setFilter} />}
+      <nav aria-label="Connectors">
+        <ul className={styles.list}>
+          {shown.map((connector) => (
+            <ConnectorListItem
+              key={connector.id}
+              connector={connector}
+              kind={kinds.find((kind) => kind.kind === connector.kind)}
+            />
+          ))}
+        </ul>
+      </nav>
+      <p className={styles.note}>
+        Credentials stay on this machine. The model only ever sees what each connector's access
+        level allows.
+      </p>
+    </aside>
+  );
+}
+
+/**
+ * The connectors screen: the list on the left, the selected connector or a form on the right. On a
+ * narrow screen it shows one at a time: the list, or the connector with a link back to the list.
+ *
+ * @returns The layout.
+ */
+export function ConnectorsLayout() {
+  const atList = useMatch('/connectors') !== null;
+  return (
+    <div className={styles.screen} data-view={atList ? 'list' : 'connector'}>
+      <ConnectorsSidebar />
       <div className={styles.content}>
+        <Link to="/connectors" className={styles.back}>
+          <BackIcon />
+          Connectors
+        </Link>
         <Outlet />
       </div>
     </div>
