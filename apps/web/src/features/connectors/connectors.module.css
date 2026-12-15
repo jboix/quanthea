@@ -126,3 +126,31 @@
   min-width: 0;
   overflow-y: auto;
 }
+
+/* The link back to the list, on a narrow screen only, where the list and a connector take turns. */
+.back {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    border-right: 0;
+  }
+
+  .screen[data-view="list"] > .content,
+  .screen[data-view="connector"] > .sidebar {
+    display: none;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px var(--space-body-inline) 0;
+    font-size: 13.5px;
+    text-decoration: none;
+  }
+}
