@@ -10,6 +10,10 @@
   flex-grow: 1;
   min-width: 0;
   padding-right: 30px;
+  /* A choice too long for the box ends in an ellipsis, on one line. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   appearance: none;
   cursor: pointer;
 }
@@ -57,6 +61,7 @@
 
   .box > select::picker(select) {
     max-height: 320px;
+    white-space: normal;
     margin-top: 4px;
     padding: 4px;
     border: 1px solid var(--color-border);

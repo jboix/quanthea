@@ -188,3 +188,18 @@
     display: inline-flex;
   }
 }
+
+/* A phone's margins: the conversation keeps the width for its text. */
+@media (max-width: 720px) {
+  .head {
+    padding: 10px var(--space-body-inline);
+  }
+
+  .scroller {
+    padding: 14px var(--space-body-inline);
+  }
+
+  .composer {
+    padding: 10px 12px 12px;
+  }
+}

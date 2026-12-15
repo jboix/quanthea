@@ -358,3 +358,15 @@
 .askSend {
   align-self: flex-start;
 }
+
+/* On a phone a panel's title keeps its width: its marks move under it when they don't fit. */
+@media (max-width: 720px) {
+  .planPanels li {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .panelTitle {
+    flex: 1 1 9em;
+  }
+}

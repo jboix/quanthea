@@ -68,6 +68,40 @@
   max-width: 260px;
 }
 
+/* A phone sends with its own key, so the bar keeps its room for the menus, on two lines if need be. */
+@media (max-width: 720px) {
+  .top {
+    min-height: 0;
+    padding: 8px 12px 0;
+  }
+
+  .center {
+    padding-bottom: 6vh;
+  }
+
+  .heading {
+    font-size: 24px;
+  }
+
+  .bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bar > * {
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .send {
+    margin-left: auto;
+  }
+}
+
 .hint {
   flex-grow: 1;
   min-width: 0;
