@@ -10,6 +10,13 @@
   min-height: 0;
 }
 
+/* On a narrow screen the bar sits above the screen. */
+@media (max-width: 720px) {
+  .shell {
+    flex-direction: column;
+  }
+}
+
 .main {
   /* Positioned, so absolutely placed descendants (hidden labels, menus) scroll inside it instead
      of stretching the page past the screen. */

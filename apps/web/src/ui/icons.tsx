@@ -407,3 +407,16 @@ export function BackIcon() {
     </Icon>
   );
 }
+
+/**
+ * Three stacked lines, for opening the navigation on a narrow screen.
+ *
+ * @returns The icon.
+ */
+export function MenuIcon() {
+  return (
+    <Icon>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </Icon>
+  );
+}

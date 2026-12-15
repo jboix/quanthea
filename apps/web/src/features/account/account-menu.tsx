@@ -173,16 +173,26 @@ interface AccountMenuProps {
   readonly trigger: ReactNode;
   /** The button's class, a navigation rail link's. */
   readonly triggerClassName: string;
+  /**
+   * Where the menu opens: beside the button, rising from its bottom edge, as in the rail, or
+   * below it and lined up with its end, as in the bar of a narrow screen.
+   */
+  readonly placement?: 'side' | 'below';
 }
 
 /**
  * The account menu behind the user icon: who is signed in, the appearance, changing the password,
  * the providers and the API tokens in dialogs, and signing out.
  *
- * @param props - Who is signed in, and the button.
+ * @param props - Who is signed in, the button, and where the menu opens.
  * @returns The menu and its dialogs.
  */
-export function AccountMenu({ principal, trigger, triggerClassName }: AccountMenuProps) {
+export function AccountMenu({
+  principal,
+  trigger,
+  triggerClassName,
+  placement = 'side',
+}: AccountMenuProps) {
   const identities = useIdentities();
   const [dialog, setDialog] = useState<AccountDialog>(null);
   const close = () => setDialog(null);
@@ -193,7 +203,8 @@ export function AccountMenu({ principal, trigger, triggerClassName }: AccountMen
         tip="Your account"
         trigger={trigger}
         triggerClassName={triggerClassName}
-        placement="side"
+        placement={placement}
+        align={placement === 'below' ? 'end' : 'start'}
       >
         <div className={styles.menu}>
           <div className={styles.who}>
