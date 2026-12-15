@@ -26,7 +26,16 @@
   border-radius: 9px;
   color: var(--color-ink-secondary);
   font-size: 15px;
+  white-space: nowrap;
   cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .option {
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
 }
 
 .option:hover {
