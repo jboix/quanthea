@@ -70,7 +70,7 @@ services:
     command: ['sh', '-c', '[ -f /seed/history.om ] || bun history.ts /seed/history.om']
 
   prometheus-backfill:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     depends_on:
       metrics-history:
         condition: service_completed_successfully
@@ -89,7 +89,7 @@ services:
     command: ['bun', 'serve.ts']
 
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     depends_on:
       prometheus-backfill:
         condition: service_completed_successfully
@@ -112,7 +112,7 @@ services:
 
   timescaledb:
     profiles: [timescale]
-    image: timescale/timescaledb:2.32.2-pg18
+    image: timescale/timescaledb:2.32.3-pg18
     environment:
       POSTGRES_DB: orders
       POSTGRES_USER: quanthea_admin
@@ -175,7 +175,7 @@ services:
 
   clickhouse:
     profiles: [clickhouse]
-    image: clickhouse/clickhouse-server:26.11.12.3-alpine
+    image: clickhouse/clickhouse-server:26.11.19.9-alpine
     environment:
       CLICKHOUSE_DB: orders
       CLICKHOUSE_USER: quanthea_admin
@@ -213,7 +213,7 @@ services:
 
   elasticsearch:
     profiles: [search]
-    image: elasticsearch:9.5.5
+    image: elasticsearch:9.5.7
     environment:
       discovery.type: single-node
       xpack.security.enabled: 'false'
@@ -304,7 +304,7 @@ services:
 
   valkey:
     profiles: [valkey]
-    image: valkey/valkey:9.2.1-alpine
+    image: valkey/valkey:9.2.2-alpine
     command:
       - valkey-server
       - --requirepass
@@ -340,7 +340,7 @@ services:
 
   mongodb:
     profiles: [mongodb]
-    image: mongo:9.0.8
+    image: mongo:9.0.9
     environment:
       MONGO_INITDB_ROOT_USERNAME: quanthea_admin
       MONGO_INITDB_ROOT_PASSWORD: quanthea-dev
