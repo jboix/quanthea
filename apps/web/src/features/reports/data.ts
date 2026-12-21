@@ -59,8 +59,7 @@ export type ReportIntent =
 
 /** What an intent or a save answers. */
 export type ReportOutcome =
-  | { readonly ok: true }
-  | { readonly ok: false; readonly message: string };
+  { readonly ok: true } | { readonly ok: false; readonly message: string };
 
 /**
  * A 404 for the error page, from an API "not found".

@@ -58,8 +58,7 @@ const metadataTimeoutMs = 30_000;
 
 /** The `data` of a query answer: lines for a log query, series for a metric query. */
 type QueryData =
-  | SeriesData
-  | { readonly resultType: 'streams'; readonly result: readonly Stream[] };
+  SeriesData | { readonly resultType: 'streams'; readonly result: readonly Stream[] };
 
 /**
  * A time in nanoseconds, as Loki takes it.

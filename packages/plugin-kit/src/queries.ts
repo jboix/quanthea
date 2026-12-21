@@ -129,13 +129,7 @@ export interface MongodbQuery {
 
 /** A query ready to execute. Connectors receive nothing else. */
 export type BoundQuery =
-  | SqlQuery
-  | PromqlQuery
-  | SearchQuery
-  | LogqlQuery
-  | HttpQuery
-  | RedisQuery
-  | MongodbQuery;
+  SqlQuery | PromqlQuery | SearchQuery | LogqlQuery | HttpQuery | RedisQuery | MongodbQuery;
 
 /** The time range a query covers. */
 export interface TimeRange {

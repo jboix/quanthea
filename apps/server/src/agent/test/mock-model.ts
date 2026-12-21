@@ -30,9 +30,7 @@ interface ScriptedText {
 
 /** One scripted answer: some text, one tool call, or several calls in one step (streamed only). */
 export type ScriptedStep =
-  | ScriptedText
-  | ScriptedCall
-  | { readonly calls: readonly ScriptedCall[] };
+  ScriptedText | ScriptedCall | { readonly calls: readonly ScriptedCall[] };
 
 /**
  * The content of a scripted answer.
