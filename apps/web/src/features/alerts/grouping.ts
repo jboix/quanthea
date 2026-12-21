@@ -7,14 +7,7 @@ import { conditionWords, seriesName } from './words.ts';
 
 /** Where an alert stands, for the list. */
 export type AlertStatus =
-  | 'firing'
-  | 'pending'
-  | 'ok'
-  | 'no_data'
-  | 'error'
-  | 'muted'
-  | 'draft'
-  | 'deactivated';
+  'firing' | 'pending' | 'ok' | 'no_data' | 'error' | 'muted' | 'draft' | 'deactivated';
 
 /** The filters of the list. */
 export const alertFilters = ['all', 'firing', 'pending', 'ok', 'muted', 'drafts'] as const;

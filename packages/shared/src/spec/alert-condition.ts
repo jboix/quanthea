@@ -187,8 +187,7 @@ export type JoinedCondition = Extract<AlertCondition, { kind: 'all' | 'any' }>;
  * a part of a joined one.
  */
 export type ConditionTest =
-  | ConditionPart
-  | Extract<AlertCondition, { kind: 'threshold' | 'change' | 'past' | 'band' }>;
+  ConditionPart | Extract<AlertCondition, { kind: 'threshold' | 'change' | 'past' | 'band' }>;
 
 /** A test that reads the time before the window, with a query of its own. */
 export type HistoryTest = Extract<ConditionTest, { kind: 'past' | 'band' }>;

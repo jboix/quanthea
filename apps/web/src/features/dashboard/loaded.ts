@@ -3,8 +3,7 @@ import { ApiError } from '../../lib/api-client.ts';
 
 /** The outcome of a load a fetcher makes: the data, or why it failed. */
 export type Loaded<Value> =
-  | { readonly ok: true; readonly value: Value }
-  | { readonly ok: false; readonly message: string };
+  { readonly ok: true; readonly value: Value } | { readonly ok: false; readonly message: string };
 
 /**
  * Awaits a call a fetcher made, keeping any API error as a message.

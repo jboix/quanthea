@@ -80,8 +80,7 @@ export function readAlertLinks(
 
 /** What a resource load answers: the data, or why it failed. */
 export type LinkLoad<Value> =
-  | { readonly ok: true; readonly value: Value }
-  | { readonly ok: false; readonly message: string };
+  { readonly ok: true; readonly value: Value } | { readonly ok: false; readonly message: string };
 
 /**
  * Awaits a call, keeping an API error as a message.

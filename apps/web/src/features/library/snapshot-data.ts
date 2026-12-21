@@ -39,8 +39,7 @@ export interface RevokeIntent {
 
 /** The outcome of a revoke: done, or why not. */
 export type RevokeOutcome =
-  | { readonly ok: true }
-  | { readonly ok: false; readonly message: string };
+  { readonly ok: true } | { readonly ok: false; readonly message: string };
 
 /**
  * The filter in the URL.

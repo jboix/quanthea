@@ -93,8 +93,7 @@ const nativeClauses: Pick<SqlWriter, 'alias' | 'groupBy' | 'limit'> = {
 
 /** A duration as the builders hold it: a literal, or a variable the binder fills in. */
 export type DurationText =
-  | { readonly literal: string; readonly seconds: number }
-  | { readonly variable: string };
+  { readonly literal: string; readonly seconds: number } | { readonly variable: string };
 
 /** The seconds in each duration unit. */
 const unitSeconds: Readonly<Record<string, number>> = { s: 1, m: 60, h: 3600, d: 86_400 };

@@ -32,8 +32,7 @@ export type AuthSettingsIntent = ProviderIntent;
 
 /** What an intent answers: done, or why not. */
 export type AuthSettingsOutcome =
-  | { readonly ok: true }
-  | { readonly ok: false; readonly message: string };
+  { readonly ok: true } | { readonly ok: false; readonly message: string };
 
 /**
  * The loader of the authentication screen.
