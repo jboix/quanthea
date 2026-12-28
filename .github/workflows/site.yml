@@ -68,13 +68,13 @@ jobs:
       # The eval dashboard and its runs, from the evalmark branch. Before the first eval run the
       # branch does not exist: the action warns and the site deploys without /evals/.
       - name: Add the eval dashboard at /evals/
-        uses: jboix/evalmark@d85d362897bd45f7373b4cb3eb6b47c0b802a384 # v1.1.2
+        uses: jboix/evalmark@6bfecd1c925fbc675aebe4800c1a6b3df96321b6 # v1.1.4
         with:
           mode: export
           path: apps/site/dist/evals
 
       - name: Upload the site
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: apps/site/dist
 
