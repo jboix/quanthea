@@ -1,8 +1,8 @@
 /** Serves the built SPA: static files, and `index.html` for every client route. */
 import { join } from 'node:path';
+import { serveStatic } from '@hono/bun';
 import { apiPrefix } from '@quanthea/shared';
 import type { Context, Hono, MiddlewareHandler, Next } from 'hono';
-import { serveStatic } from 'hono/bun';
 import type { AppEnv } from './app-env.ts';
 
 /** Vite puts content-hashed files here, so they never change under the same name. */
