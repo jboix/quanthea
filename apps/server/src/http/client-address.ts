@@ -4,8 +4,9 @@
  * address that many entries from the right was written by a trusted proxy. Anything further left
  * could be set by the client.
  */
+
+import { getConnInfo } from '@hono/bun';
 import type { Context } from 'hono';
-import { getConnInfo } from 'hono/bun';
 import type { AppEnv } from './app-env.ts';
 
 /**
