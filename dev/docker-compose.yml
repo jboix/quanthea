@@ -44,7 +44,7 @@ name: quanthea-dev
 
 services:
   postgres:
-    image: postgres:18.7-alpine
+    image: postgres:19.0-alpine
     environment:
       POSTGRES_DB: orders
       POSTGRES_USER: quanthea_admin
@@ -175,7 +175,7 @@ services:
 
   clickhouse:
     profiles: [clickhouse]
-    image: clickhouse/clickhouse-server:26.11.19.9-alpine
+    image: clickhouse/clickhouse-server:26.12.2.9-alpine
     environment:
       CLICKHOUSE_DB: orders
       CLICKHOUSE_USER: quanthea_admin
@@ -213,7 +213,7 @@ services:
 
   elasticsearch:
     profiles: [search]
-    image: elasticsearch:9.5.7
+    image: elasticsearch:9.6.0
     environment:
       discovery.type: single-node
       xpack.security.enabled: 'false'
@@ -266,7 +266,7 @@ services:
 
   influxdb:
     profiles: [influxdb]
-    image: influxdb:3.12.3-core
+    image: influxdb:3.12.4-core
     command:
       - influxdb3
       - serve
